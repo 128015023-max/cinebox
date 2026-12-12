@@ -48,8 +48,8 @@ async function loadInfo(m){
 }
 function addImg(poster,m,i){
   if(!i.img||poster.querySelector("img"))return;
-  const img=new Image();img.alt=m.t+" poster";img.loading="lazy";
-  img.onload=()=>poster.prepend(img);img.src=i.img;
+  const img=document.createElement("img");img.alt=m.t+" poster";img.referrerPolicy="no-referrer";
+  img.onerror=()=>img.remove();img.src=i.img;poster.prepend(img);
 }
 function list(){
   const q=$("q").value.trim().toLowerCase(),min=+$("rating").value,f=$("from").value,to=$("to").value,lg=$("lang").value,so=$("sort").value;
