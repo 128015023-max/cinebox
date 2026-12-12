@@ -3,47 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CineBox – find your next movie</title>
+<title>CineBox – pick tonight's movie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
+  <div class="bulbs" aria-hidden="true"></div>
   <h1>CineBox</h1>
-  <p>Search by title, pick genres, set a minimum rating and a release window.</p>
+  <p>Search, filter, save a watchlist, rate what you've seen, or let the roulette pick tonight's movie.</p>
+  <div class="actions">
+    <button id="roulette" class="primary">Movie night roulette</button>
+    <button id="wlOnly" aria-pressed="false">Watchlist <span id="wlCount">0</span></button>
+  </div>
 </header>
 <main class="layout">
   <form class="filters" id="filters" aria-label="Filters" onsubmit="return false">
-    <label>Title
-      <input type="search" id="q" placeholder="e.g. Inception">
-    </label>
-    <fieldset>
-      <legend>Genre</legend>
-      <div id="genres" class="chips"></div>
-    </fieldset>
+    <label>Title <input type="search" id="q" placeholder="Press / to search"></label>
+    <fieldset><legend>Genre</legend><div id="genres" class="chips"></div></fieldset>
+    <label>Language <select id="lang"><option value="">Any language</option></select></label>
     <label>Minimum rating: <output id="ratingOut">0.0</output>
-      <input type="range" id="rating" min="0" max="9" step="0.1" value="0">
-    </label>
+      <input type="range" id="rating" min="0" max="9" step="0.1" value="0"></label>
     <div class="dates">
       <label>Released from <input type="date" id="from"></label>
       <label>Released to <input type="date" id="to"></label>
     </div>
     <label>Sort by
       <select id="sort">
-        <option value="rating">Highest rated</option>
-        <option value="new">Newest first</option>
-        <option value="old">Oldest first</option>
-        <option value="title">Title A–Z</option>
+        <option value="rating">Highest rated</option><option value="new">Newest first</option>
+        <option value="old">Oldest first</option><option value="title">Title A-Z</option>
+        <option value="short">Shortest first</option>
       </select>
     </label>
     <button type="button" id="reset">Clear filters</button>
   </form>
-  <section aria-live="polite">
-    <p id="count" class="count"></p>
-    <div id="grid" class="grid"></div>
-  </section>
+  <section aria-live="polite"><p id="count" class="count"></p><div id="grid" class="grid"></div></section>
 </main>
+<dialog id="dlg" aria-label="Movie details"></dialog>
+<footer>Posters and summaries load from Wikipedia (text under CC BY-SA). Ratings are approximate. Your watchlist and ratings stay in this browser.</footer>
 <script src="script.js"></script>
 </body>
 </html>
